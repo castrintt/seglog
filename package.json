@@ -1,0 +1,17 @@
+{
+  "name": "cellgraph",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Parser and DAG core for CellGraph",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "fast-check": "^3.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^5.1.0"
+  }
+}
