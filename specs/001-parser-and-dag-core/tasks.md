@@ -30,3 +30,8 @@
   - `Allowed Paths:` `src/engine/**`, `src/index.ts`, `tests/engine.test.ts`
   - `Contract:` Avaliação incremental estritamente no subgrafo *dirty*, propagação de `CellError`, `/0` e não-finitos → `#DIV/0!`, `-0` → `0`, célula vazia → `0`, retorno de `CellDelta`.
   - `Acceptance:` 0 reavaliações em componentes desconexos, `D1` avaliada 1 vez no diamante, cobertura de todos os cenários de borda.
+
+## Escopo e Prioridade de Sessão
+- **Fora de escopo:** Multi-node replication (Raft/ISR). SegLog is a single-node storage engine.
+- **Priority — First ~8 hours (Core):** Binary framing + CRC32, sequential writer/reader, segment rotation, sparse index (`.index`), byte-by-byte crash recovery, and safe concurrent reads during rotation.
+- **Later sessions:** Topics, consumer groups, offset commits, heartbeats (with injectable clock), backpressure, DLQ, and chaos testing.

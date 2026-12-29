@@ -42,8 +42,8 @@
 - **Erros como valores de primeira classe:** erros de célula (`CellError`) não lançam exceções no fluxo normal e se propagam deterministicamente aos dependentes.
 - **Segurança contra DoS de parsing:** impor limite explícito de profundidade de recursão/aninhamento.
 
-## 6. Gates de Verificação
-1. **Typecheck & Build:** `tsc --noEmit` limpo e zero `dependencies` em `package.json`.
-2. **Testes Unitários + Property-Based:** suíte Vitest + `fast-check` passando 100%.
-3. **Prova de Recálculo Incremental:** testes instrumentados garantindo 0 reavaliações em componentes desconexos.
-4. **Recuperação de Ciclo:** testes determinísticos cobrindo ciclo direto, indireto e restauração após quebra do ciclo.
+## 6. Proof Gates & Scale
+1. **Byte-Level Fault-Injection Recovery:** Kill or truncate a write at every individual byte offset of a record (header, CRC32, and payload) and prove 100% deterministic recovery to the exact last valid prefix, with zero corruption.
+2. **Sparse Index Scale & Lookup:** Populate a multi-segment log with 1,000,000+ records and prove that binary searches in the sparse `.index` resolve any logical offset in < 1ms (p99) with strictly bounded memory (without loading the full log into RAM).
+3. **Throughput:** Sustain >= 50,000 records/sec sequential write throughput (256B-1KB payloads) in buffered mode, plus deterministic batched fsync benchmarks.
+4. **Safe Readers Under Rotation:** Prove that concurrent readers remain consistent and error-free during active segment rotation.

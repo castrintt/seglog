@@ -19,3 +19,8 @@
 - `src/dag/` — gerenciamento de `precedents`/`dependents`, Kahn iterativo no subgrafo *dirty*, detecção e recuperação de ciclos.
 - `src/engine/` — fachada `CellGraph`, avaliador incremental, propagação de erros e registro de deltas.
 - `tests/` — testes unitários determinísticos e testes *property-based* (`fast-check`).
+
+## Escopo e Prioridade de Sessão
+- **Fora de escopo:** Multi-node replication (Raft/ISR). SegLog is a single-node storage engine.
+- **Priority — First ~8 hours (Core):** Binary framing + CRC32, sequential writer/reader, segment rotation, sparse index (`.index`), byte-by-byte crash recovery, and safe concurrent reads during rotation.
+- **Later sessions:** Topics, consumer groups, offset commits, heartbeats (with injectable clock), backpressure, DLQ, and chaos testing.
