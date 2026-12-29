@@ -1,8 +1,8 @@
 {
-  "name": "cellgraph",
+  "name": "seglog",
   "type": "module",
   "version": "1.0.0",
-  "description": "Parser and DAG core for CellGraph",
+  "description": "Single-node, disk-backed segmented append-only log engine in TypeScript",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
